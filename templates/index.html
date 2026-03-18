@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Attendance Chatbot</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #f1f1f1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+
+        .chatbox {
+            width: 400px;
+            height: 500px;
+            background: white;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .header {
+            background: #2c3e50;
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+
+        .messages {
+            flex: 1;
+            padding: 10px;
+            overflow-y: auto;
+        }
+
+        .bot {
+            background: #ecf0f1;
+            padding: 8px;
+            border-radius: 5px;
+            margin: 5px 0;
+        }
+
+        .user {
+            background: #3498db;
+            color: white;
+            padding: 8px;
+            border-radius: 5px;
+            margin: 5px 0;
+            text-align: right;
+        }
+
+        .input-area {
+            padding: 10px;
+            border-top: 1px solid #ccc;
+        }
+
+        button {
+            background: #2c3e50;
+            color: white;
+            border: none;
+            padding: 8px 12px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="chatbox">
+    <div class="header">🤖 Attendance Bot</div>
+
+    <div class="messages" id="messages">
+        <div class="bot">Hello 👋 Upload your Excel file to send attendance emails.</div>
+    </div>
+
+    <div class="input-area">
+        <form id="uploadForm" enctype="multipart/form-data">
+            <input type="file" name="file" required>
+            <button type="submit">Send</button>
+        </form>
+    </div>
+</div>
+
+<script>
+document.getElementById("uploadForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let messages = document.getElementById("messages");
+
+    // User message
+    let userMsg = document.createElement("div");
+    userMsg.className = "user";
+    userMsg.innerText = "Uploading file...";
+    messages.appendChild(userMsg);
+
+    let formData = new FormData(this);
+
+    fetch("/upload", {
+        method: "POST",
+        body: formData
+    })
+    .then(res => res.text())
+    .then(data => {
+        let botMsg = document.createElement("div");
+        botMsg.className = "bot";
+        botMsg.innerText = data;
+        messages.appendChild(botMsg);
+    });
+});
+</script>
+
+</body>
+</html>
