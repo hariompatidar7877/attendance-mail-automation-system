@@ -21,7 +21,7 @@ def upload():
     # Gmail setup
     server = smtplib.SMTP("smtp.gmail.com", 587)
     server.starttls()
-    server.login("hariompatidar637747@gmail.com", "zfcs isyw slxa dtru")
+    server.login("your_gmail@gmail.com", "your_app_passwords")
 
     for index, row in data.iterrows():
         name = row["Name"]
